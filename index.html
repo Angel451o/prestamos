@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yesenia Glam Luxe | Edición Especial</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600;900&display=swap');
+
+        :root {
+            --pink-glam: #ff007f;
+            --rose-gold: #ffb7c5;
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ff007f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #444;
+            font-family: 'Montserrat', sans-serif;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Animaciones de Entrada --- */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); filter: blur(10px); }
+            to { opacity: 1; transform: translateX(0); filter: blur(0); }
+        }
+
+        @keyframes cardSpawn {
+            0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+            70% { transform: scale(1.1) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        /* --- Barra Lateral --- */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 40px;
+            border-right: 2px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .brand {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--pink-glam);
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0px white, 4px 4px 15px rgba(255, 0, 127, 0.3);
+        }
+
+        .input-group { margin-bottom: 20px; }
+        label { font-weight: 600; font-size: 0.7rem; color: var(--pink-glam); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; display: block; }
+
+        input, textarea {
+            width: 100%; padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+            border-radius: 20px; font-weight: 600;
+            transition: 0.4s;
+        }
+
+        input:focus {
+            outline: none; background: white;
+            border-color: var(--pink-glam);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+            transform: scale(1.05);
+        }
+
+        .btn-add {
+            background: var(--pink-glam);
+            color: white; padding: 18px; border: none; border-radius: 50px;
+            font-weight: 900; text-transform: uppercase; cursor: pointer;
+            transition: 0.4s; margin-top: 10px;
+            box-shadow: 0 10px 25px rgba(255, 0, 127, 0.4);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(255, 0, 127, 0.6);
+            letter-spacing: 2px;
+        }
+
+        /* --- Panel Principal --- */
+        .main { padding: 50px; overflow-y: auto; perspective: 1000px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid var(--glass-border);
+            border-radius: 35px; padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: cardSpawn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) rotateX(10deg);
+            background: rgba(255, 255, 255, 0.3);
+            border-color: var(--pink-glam);
+            box-shadow: 0 30px 60px rgba(255, 0, 127, 0.2);
+        }
+
+        .client-name { 
+            font-size: 1.8rem; font-weight: 900; color: #333; 
+            margin-bottom: 5px; font-family: 'Montserrat';
+        }
+
+        .balance { 
+            font-size: 3rem; font-weight: 900; color: var(--pink-glam);
+            margin: 10px 0; text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .controls {
+            display: grid; grid-template-columns: 1fr 60px 60px; gap: 15px; margin-top: 25px;
+        }
+
+        .btn-act {
+            height: 60px; border: none; border-radius: 20px;
+            cursor: pointer; font-size: 1.5rem; font-weight: bold;
+            transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .btn-minus { background: #00ff88; color: #004d2c; }
+        .btn-plus { background: #ff4d4d; color: #ffffff; }
+
+        .btn-act:hover { transform: scale(1.2) rotate(10deg); }
+
+        .log {
+            margin-top: 25px; padding-top: 15px;
+            border-top: 2px dashed var(--glass-border);
+            font-size: 0.75rem; color: #666; max-height: 90px; overflow-y: auto;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--pink-glam); border-radius: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand">Yesenia</div>
+        
+        <div class="input-group">
+            <label>Nombre de la Clienta</label>
+            <input type="text" id="name" placeholder="Ej. Karola Martínez">
+        </div>
+        
+        <div class="input-group">
+            <label>Monto del Fiao (RD$)</label>
+            <input type="number" id="amount" placeholder="0.00">
+        </div>
+
+        <div class="input-group">
+            <label>Descripción Glam</label>
+            <textarea id="note" rows="3" placeholder="Ej. Pelo, Uñas, Ropa..."></textarea>
+        </div>
+
+        <button class="btn-add" onclick="addClient()">Registrar Cuenta ✨</button>
+
+        <button style="margin-top:auto; background:none; border:none; color:white; cursor:pointer; font-size:0.6rem; opacity:0.5" onclick="clearData()">Borrar Todo</button>
+    </div>
+
+    <div class="main">
+        <h2 style="color: white; font-weight: 900; font-size: 1.2rem; letter-spacing: 5px; margin-bottom: 30px; text-transform: uppercase; text-shadow: 2px 2px 10px rgba(0,0,0,0.1);">
+            Cuentas Pendientes
+        </h2>
+        <div id="display-grid" class="grid"></div>
+    </div>
+
+    <script>
+        let db = JSON.parse(localStorage.getItem('yesenia_elite_db')) || [];
+
+        function addClient() {
+            const n = document.getElementById('name').value;
+            const a = document.getElementById('amount').value;
+            const nt = document.getElementById('note').value;
+
+            if(!n || !a) return;
+
+            const nuevo = {
+                id: Date.now(),
+                nombre: n,
+                saldo: parseFloat(a),
+                nota: nt || "General",
+                historia: [`Apertura: RD$ ${a} (${new Date().toLocaleDateString()})`]
+            };
+
+            db.unshift(nuevo);
+            saveAndRender();
+            
+            document.getElementById('name').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('note').value = '';
+        }
+
+        function updateSaldo(id, op) {
+            const input = document.getElementById(`val-${id}`);
+            const val = parseFloat(input.value);
+            if(!val || val <= 0) return;
+
+            const item = db.find(x => x.id === id);
+            const fecha = new Date().toLocaleDateString();
+
+            if(op === 'sub') {
+                item.saldo -= val;
+                item.historia.unshift(`Abono: -RD$ ${val} (${fecha})`);
+            } else {
+                item.saldo += val;
+                item.historia.unshift(`Aumento: +RD$ ${val} (${fecha})`);
+            }
+
+            if(item.saldo <= 0) {
+                const card = document.getElementById(`card-${id}`);
+                card.style.transform = "scale(0) rotate(720deg)";
+                card.style.opacity = "0";
+                setTimeout(() => {
+                    db = db.filter(x => x.id !== id);
+                    saveAndRender();
+                }, 600);
+            } else {
+                saveAndRender();
+            }
+        }
+
+        function saveAndRender() {
+            localStorage.setItem('yesenia_elite_db', JSON.stringify(db));
+            const container = document.getElementById('display-grid');
+            container.innerHTML = '';
+
+            db.forEach((c, index) => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.id = `card-${c.id}`;
+                div.style.animationDelay = `${index * 0.1}s`;
+                
+                div.innerHTML = `
+                    <div class="client-name">${c.nombre}</div>
+                    <div style="font-size:0.7rem; color:var(--pink-glam); font-weight:900; text-transform:uppercase;">${c.nota}</div>
+                    <div class="balance">RD$ ${c.saldo.toLocaleString()}</div>
+                    
+                    <div class="controls">
+                        <input type="number" id="val-${c.id}" placeholder="0.00">
+                        <button class="btn-act btn-minus" onclick="updateSaldo(${c.id}, 'sub')">✔</button>
+                        <button class="btn-act btn-plus" onclick="updateSaldo(${c.id}, 'add')">+</button>
+                    </div>
+
+                    <div class="log">
+                        <strong>Historial Glam:</strong><br>
+                        ${c.historia.map(line => `🌸 ${line}<br>`).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function clearData() {
+            if(confirm("¿Seguro que quieres borrar todas las cuentas?")) {
+                localStorage.removeItem('yesenia_elite_db');
+                location.reload();
+            }
+        }
+
+        saveAndRender();
+    </script>
+</body>
+</html>
